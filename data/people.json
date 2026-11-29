@@ -39,8 +39,8 @@
   },
   {
     "name": "Agnes Elizabeth Gerhart",
-    "slug": "agnes-elizabeth-gerhart-1887",
-    "years": "1887–1973",
+    "slug": "agnes-elizabeth-gerhart-1886",
+    "years": "1886–1973",
     "sides": [
       "oshea"
     ],
@@ -191,6 +191,30 @@
     "aka": []
   },
   {
+    "name": "Anna B. Giblin",
+    "slug": "anna-b-giblin-1877",
+    "years": "1877–1978",
+    "sides": [
+      "oshea"
+    ],
+    "aka": [
+      "Anna Gilin",
+      "Anna Giblin"
+    ]
+  },
+  {
+    "name": "Anna Gertrude Forbes",
+    "slug": "anna-gertrude-forbes",
+    "years": "d. 1945",
+    "sides": [
+      "oshea"
+    ],
+    "aka": [
+      "Gertrude Forbes",
+      "Anna Gertrude Gerhart"
+    ]
+  },
+  {
     "name": "Anna Rebecca Quine",
     "slug": "anna-rebecca-quine-1871",
     "years": "1871–1904",
@@ -281,6 +305,24 @@
     "aka": []
   },
   {
+    "name": "Bridget O'Shea",
+    "slug": "bridget-oshea",
+    "years": "d. 1919",
+    "sides": [
+      "oshea"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Carl J. Giesser",
+    "slug": "carl-j-giesser",
+    "years": "d. 1955",
+    "sides": [
+      "oshea"
+    ],
+    "aka": []
+  },
+  {
     "name": "Caroline Pfefferle",
     "slug": "caroline-pfefferle-1870",
     "years": "1870–1949",
@@ -364,6 +406,15 @@
     "aka": []
   },
   {
+    "name": "Charles Phelan",
+    "slug": "charles-phelan",
+    "years": "",
+    "sides": [
+      "oshea"
+    ],
+    "aka": []
+  },
+  {
     "name": "Charlie H Barnes",
     "slug": "charlie-h-barnes-1875",
     "years": "1875–1970",
@@ -387,6 +438,15 @@
     "years": "1875–1963",
     "sides": [
       "chaney"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Christine Martens",
+    "slug": "christine-martens",
+    "years": "",
+    "sides": [
+      "oshea"
     ],
     "aka": []
   },
@@ -578,6 +638,18 @@
       "chaney"
     ],
     "aka": []
+  },
+  {
+    "name": "Effie M. Kasinski",
+    "slug": "effie-m-kasinski-1889",
+    "years": "1889–1960",
+    "sides": [
+      "oshea"
+    ],
+    "aka": [
+      "Ellie",
+      "Ellie O'Shea"
+    ]
   },
   {
     "name": "Effie Odo Chaney",
@@ -836,6 +908,20 @@
     ]
   },
   {
+    "name": "Eunice Welling Gerhart",
+    "slug": "eunice-welling-gerhart-1850",
+    "years": "b. 1850",
+    "sides": [
+      "oshea"
+    ],
+    "aka": [
+      "Eunice Welling",
+      "Unis Gerhart",
+      "Unis Welling",
+      "Unis"
+    ]
+  },
+  {
     "name": "Fannie Barnes",
     "slug": "fannie-barnes-1903",
     "years": "b. 1903",
@@ -890,6 +976,33 @@
     "aka": [
       "Francis Pefferty"
     ]
+  },
+  {
+    "name": "Frank J. Gerhart",
+    "slug": "frank-j-gerhart",
+    "years": "",
+    "sides": [
+      "oshea"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Frank J. Giesser",
+    "slug": "frank-j-giesser",
+    "years": "",
+    "sides": [
+      "oshea"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Frank O'Shea",
+    "slug": "frank-oshea",
+    "years": "d. 1918",
+    "sides": [
+      "oshea"
+    ],
+    "aka": []
   },
   {
     "name": "George Ann \"miss Ann\" Smith Porter",
@@ -997,6 +1110,15 @@
     "years": "1824–1902",
     "sides": [
       "chaney"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Harry A. O'Shea",
+    "slug": "harry-a-oshea-1893",
+    "years": "1893–1948",
+    "sides": [
+      "oshea"
     ],
     "aka": []
   },
@@ -1161,6 +1283,24 @@
     "years": "1824–1912",
     "sides": [
       "chaney"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Jacob F. Gerhart",
+    "slug": "jacob-f-gerhart-1871",
+    "years": "1871–1961",
+    "sides": [
+      "oshea"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Jacob Giesser",
+    "slug": "jacob-giesser-1857",
+    "years": "1857–1936",
+    "sides": [
+      "oshea"
     ],
     "aka": []
   },
@@ -1464,6 +1604,17 @@
     "aka": []
   },
   {
+    "name": "John M. Gerhart",
+    "slug": "john-m-gerhart",
+    "years": "",
+    "sides": [
+      "oshea"
+    ],
+    "aka": [
+      "John Gerhart"
+    ]
+  },
+  {
     "name": "John Milton Garrett",
     "slug": "john-milton-garrett-1838",
     "years": "1838–1911",
@@ -1523,6 +1674,15 @@
     "years": "1865–1935",
     "sides": [
       "chaney"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Joseph Gerhart",
+    "slug": "joseph-gerhart-1840",
+    "years": "b. 1840",
+    "sides": [
+      "oshea"
     ],
     "aka": []
   },
@@ -1647,6 +1807,24 @@
     "aka": []
   },
   {
+    "name": "Leona Finnigan",
+    "slug": "leona-finnigan",
+    "years": "",
+    "sides": [
+      "oshea"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Leonard Phelan",
+    "slug": "leonard-phelan",
+    "years": "",
+    "sides": [
+      "oshea"
+    ],
+    "aka": []
+  },
+  {
     "name": "Lizzie Bell Chaney",
     "slug": "lizzie-bell-chaney-1876",
     "years": "b. 1876",
@@ -1670,6 +1848,15 @@
     "years": "1889–1936",
     "sides": [
       "chaney"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Loretta Kaiser",
+    "slug": "loretta-kaiser",
+    "years": "",
+    "sides": [
+      "oshea"
     ],
     "aka": []
   },
@@ -1708,6 +1895,19 @@
       "chaney"
     ],
     "aka": []
+  },
+  {
+    "name": "Louise Reinhart",
+    "slug": "louise-reinhart",
+    "years": "d. 1931",
+    "sides": [
+      "oshea"
+    ],
+    "aka": [
+      "Louise Rheinhart",
+      "Louise Giesser",
+      "Louise Rheinhart Giesser"
+    ]
   },
   {
     "name": "Lucy Garrett",
@@ -1764,6 +1964,18 @@
     "aka": []
   },
   {
+    "name": "Margaret Gerhart Forbes",
+    "slug": "margaret-gerhart-forbes",
+    "years": "d. 1944",
+    "sides": [
+      "oshea"
+    ],
+    "aka": [
+      "Margaret Forbes",
+      "Margaret Gerhart"
+    ]
+  },
+  {
     "name": "Margaret Holcroft",
     "slug": "margaret-holcroft-1530",
     "years": "1530–1559",
@@ -1808,6 +2020,18 @@
     ],
     "aka": [
       "Miss Margaret McKeown"
+    ]
+  },
+  {
+    "name": "Margaret McKearney O'Shea",
+    "slug": "margaret-mckearney-oshea",
+    "years": "d. 1963",
+    "sides": [
+      "oshea"
+    ],
+    "aka": [
+      "Margaret McKearney",
+      "Margaret O'Shea"
     ]
   },
   {
@@ -2154,6 +2378,19 @@
     "aka": []
   },
   {
+    "name": "Mayme Kilbride",
+    "slug": "mayme-kilbride-1885",
+    "years": "1885–1977",
+    "sides": [
+      "oshea"
+    ],
+    "aka": [
+      "Mary Kilbride",
+      "Mayme G. Kilbride",
+      "Mayme Kilbridge"
+    ]
+  },
+  {
     "name": "McClure L. Reid",
     "slug": "mcclure-l-reid-1827",
     "years": "1827–1896",
@@ -2308,6 +2545,15 @@
     "years": "b. 1673",
     "sides": [
       "chaney"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Nicholas Gerhart",
+    "slug": "nicholas-gerhart",
+    "years": "",
+    "sides": [
+      "oshea"
     ],
     "aka": []
   },
@@ -2876,6 +3122,15 @@
     "aka": []
   },
   {
+    "name": "Thomas O'Shea",
+    "slug": "thomas-oshea-1853",
+    "years": "1853–1919",
+    "sides": [
+      "oshea"
+    ],
+    "aka": []
+  },
+  {
     "name": "Thomas P. Thurman",
     "slug": "thomas-p-thurman",
     "years": "",
@@ -3029,6 +3284,15 @@
     "aka": []
   },
   {
+    "name": "William J. O'Shea",
+    "slug": "william-j-oshea",
+    "years": "",
+    "sides": [
+      "oshea"
+    ],
+    "aka": []
+  },
+  {
     "name": "William Joe Daniel",
     "slug": "william-joe-daniel-1881",
     "years": "1881–1908",
@@ -3036,6 +3300,17 @@
       "chaney"
     ],
     "aka": []
+  },
+  {
+    "name": "William M. Giesser",
+    "slug": "william-m-giesser",
+    "years": "d. 1964",
+    "sides": [
+      "oshea"
+    ],
+    "aka": [
+      "Wm. M. Giesser"
+    ]
   },
   {
     "name": "William M. Safley",
