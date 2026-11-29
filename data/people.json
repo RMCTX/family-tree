@@ -475,7 +475,9 @@
     "sides": [
       "chaney"
     ],
-    "aka": []
+    "aka": [
+      "Clyde"
+    ]
   },
   {
     "name": "Clyde Reavis Moore",
@@ -542,7 +544,9 @@
     "sides": [
       "chaney"
     ],
-    "aka": []
+    "aka": [
+      "Deltun"
+    ]
   },
   {
     "name": "E. T. Willis",
@@ -658,7 +662,9 @@
     "sides": [
       "chaney"
     ],
-    "aka": []
+    "aka": [
+      "Effie Odo Burns"
+    ]
   },
   {
     "name": "Elijah Caleb Garrett",
@@ -2357,7 +2363,9 @@
     "sides": [
       "chaney"
     ],
-    "aka": []
+    "aka": [
+      "Mattie Lee Powell"
+    ]
   },
   {
     "name": "Mattie Willis",
@@ -2437,6 +2445,15 @@
     "years": "b. 1844",
     "sides": [
       "chaney"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Mrs. Nicholas Welling",
+    "slug": "mrs-nicholas-welling",
+    "years": "",
+    "sides": [
+      "oshea"
     ],
     "aka": []
   },
@@ -2551,6 +2568,15 @@
   {
     "name": "Nicholas Gerhart",
     "slug": "nicholas-gerhart",
+    "years": "",
+    "sides": [
+      "oshea"
+    ],
+    "aka": []
+  },
+  {
+    "name": "Nicholas Welling",
+    "slug": "nicholas-welling",
     "years": "",
     "sides": [
       "oshea"
@@ -2725,7 +2751,9 @@
     "sides": [
       "chaney"
     ],
-    "aka": []
+    "aka": [
+      "Becky"
+    ]
   },
   {
     "name": "Reuben Miller Drake",
@@ -3286,7 +3314,7 @@
   {
     "name": "William J. O'Shea",
     "slug": "william-j-oshea",
-    "years": "",
+    "years": "d. 1950",
     "sides": [
       "oshea"
     ],

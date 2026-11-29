@@ -267,6 +267,10 @@ PRIVATE_MARKERS = (
     "chat context",
     "shawn o'shea line",
     "shawn o’shea line",
+    "mineral interest",
+    "mineral interests",
+    "tax parcel",
+    "current ownership",
 )
 
 
@@ -277,12 +281,61 @@ def looks_private_note(text):
     return any(m in lowered for m in PRIVATE_MARKERS)
 
 
+
+def strip_ancestry_locators(text):
+    """Remove Ancestry collection/record identifiers and bare Ancestry tags."""
+    s = text or ""
+    s = re.sub(r"Ancestry collection, record \d+", "census record", s, flags=re.I)
+    s = re.sub(r"\bAncestry collection\b[^.,;]*", "", s, flags=re.I)
+    s = re.sub(
+        r"\bAncestry\b(?:\s+\d+)?(?:\s*,\s*)?(?:rec(?:ord)?\.?\s*\d+(?:\s*\([^)]*\))?)?(?:\s*,\s*\d+\s*\([^)]*\))*\.?",
+        "",
+        s,
+        flags=re.I,
+    )
+    s = re.sub(r"(?:,\s*)?records?\s+\d{5,}\b", "", s, flags=re.I)
+    return s
+
+
+def strip_young_census_household_members(text):
+    """Drop household members whose census age implies a birth after 1926."""
+    if not text:
+        return text
+
+    def scrub(match):
+        year = int(match.group(1))
+        block = match.group(0)
+
+        def person(pm):
+            age = int(pm.group(2))
+            if year - age > LIVING_CUTOFF_YEAR:
+                return ""
+            return pm.group(0)
+
+        block = re.sub(
+            r"([A-Za-z][A-Za-z.'\-]*(?:\s+[A-Za-z.][A-Za-z.'\-]*){0,4}),\s*(\d{1,3})(?:,\s*[^;]*)?;?\s*",
+            person,
+            block,
+        )
+        block = re.sub(r";\s*;+", ";", block)
+        block = re.sub(r";\s*$", "", block)
+        return block
+
+    return re.sub(
+        r"\b((?:18|19|20)\d{2}) U\.S\. Census[\s\S]{0,900}",
+        scrub,
+        text,
+        flags=re.I,
+    )
+
+
 def sanitize_text(text):
     if not text:
         return ""
     s = str(text)
     s = re.sub(r"https?://(?:www\.)?ancestry\.com/\S+", "", s)
     s = re.sub(r"https?://drive\.google\.com/\S+", "", s)
+    s = strip_ancestry_locators(s)
     s = CERT_NO_RE.sub("death record", s)
     s = re.sub(r"\bcertificate\s+\d{3,}\b", "", s, flags=re.I)
     s = strip_plot_language(s)
@@ -326,9 +379,61 @@ def sanitize_text(text):
     s = re.sub(r"\(\s*,\s*\)", "", s)
     s = re.sub(r"Ancestry collection, record \d+", "census record", s, flags=re.I)
     s = re.sub(r"\bAncestry collection\b[^.,;]*", "", s, flags=re.I)
+    # Slash- or hyphen-style dates for deaths in 2001 or later: year only.
+    s = re.sub(
+        r"(\d{1,2}/\d{1,2}/(?:1\d{3}|2000)-)\d{1,2}/\d{1,2}/(200[1-9]|20[1-2]\d)",
+        r"\1\2",
+        s,
+    )
+    s = re.sub(r"\b\d{1,2}/\d{1,2}/(200[1-9]|20[1-2]\d)\b", r"\1", s)
+    s = re.sub(r"\b\d{1,2}-\d{1,2}-(200[1-9]|20[1-2]\d)\b", r"\1", s)
+    # House-number street addresses; city/county/state are kept.
+    s = re.sub(
+        r"\b(?:(?:late of|of|at)\s+)?"
+        r"\d{1,6}\s+(?:(?:North|South|East|West|N|S|E|W)\.?\s+)?"
+        r"[A-Za-z0-9.'-]+(?:\s+[A-Za-z0-9.'-]+){0,4}\s+"
+        r"(?:Streets?|St|Avenues?|Ave|Roads?|Rd|Boulevards?|Blvd|"
+        r"Lanes?|Ln|Drives?|Dr|Courts?|Ct|Circles?|Cir|Highways?|Hwy|"
+        r"Parkways?|Pkwy|Way|Places?|Pl|Terraces?|Ter|Trails?|Trl)\.?",
+        "",
+        s,
+        flags=re.I,
+    )
+    s = re.sub(
+        r"\bstate file(?:\s+(?:no\.?|#|number))?\s*\d+\b",
+        "",
+        s,
+        flags=re.I,
+    )
+    s = re.sub(
+        r"\b(?:file|cert(?:ificate|\.))\s*(?:no\.?|#|number)\s*\d+\b",
+        "",
+        s,
+        flags=re.I,
+    )
+    # Cemetery grave abbreviations such as "Gr 1" (not "Find a Grave").
+    s = re.sub(r"\bGr\.?\s+\d+[A-Za-z]?\b", "", s)
+    # Any Ancestry locator remnant after ZIP stripping.
+    s = strip_ancestry_locators(s)
+    s = strip_young_census_household_members(s)
+    s = re.sub(
+        r"(?:,\s*)?(?:current ownership and )?mineral interests[^.;]*",
+        "",
+        s,
+        flags=re.I,
+    )
+    s = re.sub(
+        r"\b(?:tax parcel|parcel (?:no\.?|number|id|#))\b[^.;]*",
+        "",
+        s,
+        flags=re.I,
+    )
     s = tidy_commas(s)
     s = re.sub(r"\s{2,}", " ", s)
     s = re.sub(r"\s+([;:.])", r"\1", s)
+    s = re.sub(r",\s*([;:.])", r"\1", s)
+    s = re.sub(r";\s*\.", ".", s)
+    s = re.sub(r"\.{2,}", ".", s)
     s = re.sub(r"\(\s*\)", "", s)
     s = re.sub(r"\[\s*\]", "", s)
     return s.strip(" ,;:-")
@@ -644,6 +749,155 @@ def iter_overlay_items(data):
             for pid, item in items.items():
                 if isinstance(item, dict):
                     yield key, pid, item
+
+
+
+UNPUBLISHED_REASONS = {
+    "possibly_living",
+    "grandparent_sibling_possibly_living",
+    "newer_generation",
+    "born_after_grandparent_cohort",
+}
+
+
+def _name_parts(name):
+    return [p for p in re.sub(r"[,]", " ", name or "").split() if p]
+
+
+def unpublished_name_regexes(people, included, excluded):
+    """Build name regexes for unpublished people, longest first.
+
+    Living names are derived from the tree at build time and are not hardcoded.
+    Names that also belong to an included person (two Mary Ann Chaneys, for
+    example) are left untouched.
+    """
+    included_names = {
+        (people[pid].get("name") or "").strip().lower()
+        for pid in included
+        if pid in people
+    }
+    phrases = []
+    for pid, info in excluded.items():
+        reasons = set(info.get("reasons") or [])
+        if not reasons.intersection(UNPUBLISHED_REASONS):
+            continue
+        name = (info.get("name") or (people.get(pid) or {}).get("name") or "").strip()
+        if not name or name.lower() in included_names:
+            continue
+        phrases.append(name)
+        parts = _name_parts(name)
+        # "Susan Ann McKeown" -> also "Susan Ann"
+        if len(parts) >= 3 and not re.fullmatch(r"[A-Z]\.", parts[1]):
+            phrases.append(" ".join(parts[:-1]))
+    uniq = []
+    seen = set()
+    for phrase in sorted(set(phrases), key=len, reverse=True):
+        key = phrase.lower()
+        if key in seen or len(phrase) < 4:
+            continue
+        seen.add(key)
+        uniq.append(phrase)
+    return [
+        re.compile(r"\b" + re.escape(phrase) + r"\b", re.I)
+        for phrase in uniq
+    ]
+
+
+def close_relative_given_names(pid, people, families, included, excluded):
+    """Given names of unpublished children and spouses of one included person."""
+    names = []
+    person = people.get(pid) or {}
+    rel_ids = set()
+    for fid in person.get("family_as_partner") or []:
+        fam = families.get(fid) or {}
+        for role in ("husbands", "wives", "children"):
+            for rel in fam.get(role) or []:
+                rel_ids.add(rel)
+    for rid in rel_ids:
+        if rid == pid or rid in included or rid not in excluded:
+            continue
+        reasons = set((excluded[rid].get("reasons") or []))
+        if not reasons.intersection(UNPUBLISHED_REASONS):
+            continue
+        name = excluded[rid].get("name") or ""
+        parts = _name_parts(name)
+        if not parts:
+            continue
+        if len(parts) >= 3 and not re.fullmatch(r"[A-Z]\.", parts[1]):
+            names.append(" ".join(parts[:-1]))
+        elif len(parts) >= 2 and re.fullmatch(r"[A-Z]\.", parts[1]):
+            names.append(" ".join(parts[:2]))
+        else:
+            names.append(parts[0])
+    # longest first, skip very short tokens
+    out = []
+    seen = set()
+    for n in sorted(set(names), key=len, reverse=True):
+        if len(n) < 3:
+            continue
+        key = n.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(n)
+    return out
+
+
+def tidy_after_redaction(text):
+    s = text or ""
+    s = re.sub(r"\s*,\s*,+", ",", s)
+    s = re.sub(r",\s*and\s*,", ",", s)
+    s = re.sub(r"\band\s+and\b", "and", s, flags=re.I)
+    s = re.sub(r",\s*and\s*$", "", s)
+    s = re.sub(r"\s+and\s+([.;:])", r"\1", s, flags=re.I)
+    s = re.sub(
+        r"\b((?:children|child|father of|mother of|sons?|daughters?)\s+),",
+        r"\1",
+        s,
+        flags=re.I,
+    )
+    return tidy_commas(s)
+
+
+def redact_unpublished_text(text, name_regexes, given_names=None):
+    if not text:
+        return ""
+    s = text
+    for rx in name_regexes:
+        s = rx.sub("", s)
+    if given_names:
+        alt = "|".join(re.escape(n) for n in given_names)
+        def _clip(match):
+            head, body = match.group(1), match.group(2)
+            body = re.sub(r"\b(?:" + alt + r")\b", "", body, flags=re.I)
+            return head + body
+        s = re.sub(
+            r"\b((?:children|child|father of|mother of|sons?|daughters?|"
+            r"husband of|wife of|spouse)\s+)([^.;:<]{0,240})",
+            _clip,
+            s,
+            flags=re.I,
+        )
+    return tidy_after_redaction(s)
+
+
+def scrub_records_of_unpublished_names(records, people, families, included, excluded):
+    name_rx = unpublished_name_regexes(people, included, excluded)
+    for pid, rec in records.items():
+        given = close_relative_given_names(pid, people, families, included, excluded)
+        rec["conflicts"] = [
+            redact_unpublished_text(c, name_rx, given) for c in (rec.get("conflicts") or [])
+        ]
+        rec["conflicts"] = [c for c in rec["conflicts"] if c]
+        cleaned = []
+        for cite in rec.get("citations") or []:
+            item = dict(cite)
+            for key in ("fact", "source", "citation"):
+                item[key] = redact_unpublished_text(item.get(key) or "", name_rx, given)
+            if item.get("citation") or item.get("source") or item.get("url"):
+                cleaned.append(item)
+        rec["citations"] = cleaned
+    return records
 
 
 def collect_citations(data):
@@ -1664,6 +1918,9 @@ def main(argv=None):
     marriages = collect_marriages(people, families, data, included)
     records = build_records(
         people, families, gen, included, sides, citations, conflicts, akas, marriages
+    )
+    records = scrub_records_of_unpublished_names(
+        records, people, families, included, excluded
     )
     write_site(out_dir, records, people, families, included, excluded, gen, marriages, args.report)
     print(f"Wrote {len(records)} person pages to {out_dir}")
